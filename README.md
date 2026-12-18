@@ -4,7 +4,7 @@
 
 # Gabe's Frutiger Aero Portfolio
 
-Uma experiência interativa inspirada no visual otimista do Windows 7 e na estética **Frutiger Aero** — céu, natureza, vidro e um toque de MSN.
+Uma experiência interativa pela minhas realizações profissionais e estudantis
 
 <br />
 
@@ -37,7 +37,7 @@ Este projeto transforma meu portfólio em uma pequena área de trabalho virtual.
 
 ## ✧ Tecnologias
 
-`React` · `Vite` · `CSS` · `Canvas 2D` · `shaders`
+`React` · `Vite` · `CSS` 
 
 ## ✧ Rodar localmente
 
@@ -66,5 +66,5 @@ O site é publicado pelo **GitHub Pages**. O workflow em [`.github/workflows/dep
 ---
 
 <div align="center">
-  <sub>Feito por Gabriel Dahlem Pereira · Canoas, RS</sub>
+  <sub>Feito por Gabriel Dahlem Pereira</sub>
 </div>
