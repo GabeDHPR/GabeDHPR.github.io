@@ -100,7 +100,9 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
   const [position, setPosition] = useState(null)
   const [messages, setMessages] = useState([])
   const [inputValue, setInputValue] = useState('')
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(
+    () => !window.matchMedia('(max-width: 760px)').matches
+  )
   const [statusText, setStatusText] = useState(
     'Last message received at 5:27 PM on 2/23/2006'
   )
