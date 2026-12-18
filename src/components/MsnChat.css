@@ -103,12 +103,18 @@
 }
 
 .chat-msn-flutuante .chat-container {
-  overflow-y: scroll;
+  overflow-y: auto;
   overflow-x: hidden;
   width: 100%;
   height: 245px;
   position: relative;
   z-index: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chat-msn-flutuante .chat-container::-webkit-scrollbar {
+  display: none;
 }
 
 .chat-msn-flutuante .chat-container:before {
@@ -168,3 +174,56 @@
   display: block;
   color: rgba(0, 0, 0, 0.6);
 }
+
+.chat-msn-flutuante .msn-input-form {
+  position: absolute;
+  left: 20px;
+  right: 162px;
+  bottom: 58px;
+  height: 70px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  z-index: 2;
+}
+
+.chat-msn-flutuante .msn-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: Sans, sans-serif;
+  font-size: 12px;
+  color: #1b1b1b;
+  padding: 4px 2px;
+  box-sizing: border-box;
+}
+
+.chat-msn-flutuante .msn-input::placeholder {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+.chat-msn-flutuante .msn-send-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #1b1b1b;
+  background: linear-gradient(#ffffff 0%, #eef2f9 48%, #d4deef 52%, #e6edf8 100%);
+  border: 1px solid #8ea3c1;
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-bottom: 2px;
+}
+
+.chat-msn-flutuante .msn-send-btn:hover {
+  background: linear-gradient(#eaf4fd, #cfe8fb);
+  border-color: #5b9dd9;
+}
+
+.chat-msn-flutuante .msn-send-btn:active {
+  background: linear-gradient(#cfe8fb, #b5dcfb);
+}
+

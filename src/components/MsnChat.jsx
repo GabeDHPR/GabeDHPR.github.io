@@ -22,6 +22,9 @@ const DISCUSSION = [
   },
 ]
 
+const AUTO_REPLY =
+  'Isso aqui é só um chat para eu me apresentar, caso queira falar comigo basta ir nos contatos e espero sua mensagem :)'
+
 function formatMsnTimestamp(date) {
   let hours = date.getHours()
   const minutes = String(date.getMinutes()).padStart(2, '0')
@@ -51,16 +54,19 @@ export function MsnChat({ zIndex, onFocus }) {
   const containerRef = useRef(null)
   const chatScrollRef = useRef(null)
   const dragOffsetRef = useRef({ x: 0, y: 0 })
+  const nextIdRef = useRef(DISCUSSION.length)
+  const replyTimersRef = useRef([])
 
   const [isDragging, setIsDragging] = useState(false)
   const [position, setPosition] = useState(null)
   const [messages, setMessages] = useState([])
+  const [inputValue, setInputValue] = useState('')
   const [statusText, setStatusText] = useState(
     'Last message received at 5:27 PM on 2/23/2006'
   )
   const [isWizzing, setIsWizzing] = useState(false)
 
-  // Schedule timed MSN messages
+  // Schedule timed initial MSN messages
   useEffect(() => {
     const timers = []
     let totalDelay = 0
@@ -86,6 +92,7 @@ export function MsnChat({ zIndex, onFocus }) {
 
     return () => {
       timers.forEach((id) => window.clearTimeout(id))
+      replyTimersRef.current.forEach((id) => window.clearTimeout(id))
     }
   }, [])
 
@@ -146,6 +153,42 @@ export function MsnChat({ zIndex, onFocus }) {
     evento.preventDefault()
   }
 
+  const sendMessage = () => {
+    const trimmed = inputValue.trim()
+    if (!trimmed) return
+
+    const userMsgId = nextIdRef.current++
+    setMessages((prev) => [
+      ...prev,
+      { id: userMsgId, name: 'Você', text: trimmed, isUser: true },
+    ])
+    setInputValue('')
+    setStatusText('Gabe está digitando...')
+
+    const replyTimer = window.setTimeout(() => {
+      const replyId = nextIdRef.current++
+      setMessages((prev) => [
+        ...prev,
+        { id: replyId, name: 'Gabe', text: AUTO_REPLY, isUser: false },
+      ])
+      setStatusText(formatMsnTimestamp(new Date()))
+    }, 700)
+
+    replyTimersRef.current.push(replyTimer)
+  }
+
+  const handleSubmit = (evento) => {
+    evento.preventDefault()
+    sendMessage()
+  }
+
+  const handleKeyDown = (evento) => {
+    if (evento.key === 'Enter' && !evento.shiftKey) {
+      evento.preventDefault()
+      sendMessage()
+    }
+  }
+
   const style = {
     zIndex,
     ...(position
@@ -179,7 +222,7 @@ export function MsnChat({ zIndex, onFocus }) {
               {messages.map((msg) => (
                 <li
                   key={msg.id}
-                  className={msg.name === 'Marthy' ? 'one' : 'two'}
+                  className={msg.isUser || msg.name === 'Marthy' ? 'one' : 'two'}
                 >
                   <label>{msg.name} :</label>
                   <label>{msg.text}</label>
@@ -187,6 +230,19 @@ export function MsnChat({ zIndex, onFocus }) {
               ))}
             </ul>
           </div>
+
+          <form className="msn-input-form" onSubmit={handleSubmit}>
+            <textarea
+              className="msn-input"
+              placeholder="Digite sua mensagem..."
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+            <button type="submit" className="msn-send-btn">
+              Enviar
+            </button>
+          </form>
         </div>
       </div>
     </div>

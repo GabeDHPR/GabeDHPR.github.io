@@ -1,0 +1,25 @@
+{
+  "hash": "773c24f6",
+  "configHash": "2e9aa2d8",
+  "lockfileHash": "26d5cef2",
+  "browserHash": "90d34798",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "41ad2146",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "1c4e04a7",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-GAETTYRR": {
+      "file": "chunk-GAETTYRR.js"
+    }
+  }
+}
