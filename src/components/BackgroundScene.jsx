@@ -9,20 +9,76 @@ import './BackgroundScene.css'
 const LAYERS = [
   { name: 'clouds', image: clouds, depth: 0.2 },
   { name: 'buildings', image: buildings, depth: 0.55 },
-  { name: 'grass', image: grass, depth: 0.35 },
-  { name: 'tree', image: tree, depth: 1 },
+  { name: 'grass', image: grass, depth: 1 },
 ]
 
 export function BackgroundScene() {
   const sceneRef = useRef(null)
+  const treeRef = useRef(null)
 
   useEffect(() => {
     const scene = sceneRef.current
     const layers = scene.querySelectorAll('[data-parallax-depth]')
+    const treeCanvas = treeRef.current
+    const treeContext = treeCanvas.getContext('2d')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const treeImage = new Image()
     let frameId = null
+    let treeLoaded = false
     let pointerX = 0
     let pointerY = 0
+
+    if (!treeContext) {
+      throw new Error('Canvas 2D context is unavailable for the tree background')
+    }
+
+    const drawTree = () => {
+      if (!treeLoaded) return
+
+      const { width, height } = treeCanvas.getBoundingClientRect()
+      if (!width || !height) return
+
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+      const canvasWidth = Math.round(width * pixelRatio)
+      const canvasHeight = Math.round(height * pixelRatio)
+
+      if (treeCanvas.width !== canvasWidth || treeCanvas.height !== canvasHeight) {
+        treeCanvas.width = canvasWidth
+        treeCanvas.height = canvasHeight
+      }
+
+      treeContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+      treeContext.clearRect(0, 0, width, height)
+
+      const scale = Math.max(
+        width / treeImage.naturalWidth,
+        height / treeImage.naturalHeight
+      )
+      const drawWidth = treeImage.naturalWidth * scale
+      const drawHeight = treeImage.naturalHeight * scale
+      const offsetX = (width - drawWidth) / 2
+      const offsetY = (height - drawHeight) / 2
+      const bandCount = Math.ceil(height / 4)
+      const bandHeight = height / bandCount
+
+      for (let index = 0; index < bandCount; index += 1) {
+        const y = index * bandHeight
+        const heightInfluence = 1 - y / height
+        const sway = pointerX * 3 * heightInfluence * heightInfluence
+
+        treeContext.drawImage(
+          treeImage,
+          0,
+          (y - offsetY) / scale,
+          treeImage.naturalWidth,
+          bandHeight / scale,
+          offsetX + sway,
+          y,
+          drawWidth,
+          bandHeight + 0.5
+        )
+      }
+    }
 
     const renderParallax = () => {
       frameId = null
@@ -31,6 +87,22 @@ export function BackgroundScene() {
         layer.style.setProperty('--parallax-x', `${-pointerX * depth * 18}px`)
         layer.style.setProperty('--parallax-y', `${-pointerY * depth * 12}px`)
       })
+      drawTree()
+    }
+
+    const scheduleRender = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(renderParallax)
+      }
+    }
+
+    const handleTreeLoad = () => {
+      treeLoaded = true
+      scheduleRender()
+    }
+
+    const handleTreeError = () => {
+      console.error('Failed to load the tree background asset')
     }
 
     const handlePointerMove = (event) => {
@@ -39,9 +111,7 @@ export function BackgroundScene() {
       pointerX = (event.clientX / window.innerWidth) * 2 - 1
       pointerY = (event.clientY / window.innerHeight) * 2 - 1
 
-      if (frameId === null) {
-        frameId = window.requestAnimationFrame(renderParallax)
-      }
+      scheduleRender()
     }
 
     const handlePointerOut = (event) => {
@@ -51,17 +121,22 @@ export function BackgroundScene() {
     const resetParallax = () => {
       pointerX = 0
       pointerY = 0
-      if (frameId === null) {
-        frameId = window.requestAnimationFrame(renderParallax)
-      }
+      scheduleRender()
     }
 
+    treeImage.addEventListener('load', handleTreeLoad)
+    treeImage.addEventListener('error', handleTreeError)
+    treeImage.src = tree
     window.addEventListener('pointermove', handlePointerMove, { passive: true })
     window.addEventListener('pointerout', handlePointerOut)
+    window.addEventListener('resize', scheduleRender)
 
     return () => {
+      treeImage.removeEventListener('load', handleTreeLoad)
+      treeImage.removeEventListener('error', handleTreeError)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerout', handlePointerOut)
+      window.removeEventListener('resize', scheduleRender)
       if (frameId !== null) window.cancelAnimationFrame(frameId)
     }
   }, [])
@@ -78,6 +153,11 @@ export function BackgroundScene() {
           data-parallax-depth={depth}
         />
       ))}
+      <canvas
+        ref={treeRef}
+        className="background-scene__layer background-scene__layer--tree"
+        data-parallax-depth="1"
+      />
     </div>
   )
 }
