@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import nudgeSound from '../assets/nudge.mp3'
 import './MsnChat.css'
 
 const DISCUSSION = [
@@ -87,7 +88,9 @@ function formatMsnTimestamp(date) {
 
 export function MsnChat({ zIndex, onFocus, onOpenGames }) {
   const containerRef = useRef(null)
+  const chatAnimationRef = useRef(null)
   const chatScrollRef = useRef(null)
+  const nudgeAudioRef = useRef(null)
   const dragOffsetRef = useRef({ x: 0, y: 0 })
   const nextIdRef = useRef(DISCUSSION.length)
   const replyTimersRef = useRef([])
@@ -99,7 +102,37 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
   const [statusText, setStatusText] = useState(
     'Last message received at 5:27 PM on 2/23/2006'
   )
-  const [isWizzing, setIsWizzing] = useState(false)
+
+  const triggerNudge = useCallback(() => {
+    const chat = chatAnimationRef.current
+    if (chat) {
+      chat.classList.remove('wizz')
+      void chat.offsetWidth
+      chat.classList.add('wizz')
+    }
+
+    const audio = nudgeAudioRef.current
+    if (!audio) return
+
+    audio.pause()
+    audio.currentTime = 0
+    audio.play().catch((error) => {
+      if (error.name !== 'AbortError') {
+        console.error('Unable to play the MSN nudge sound', error)
+      }
+    })
+  }, [])
+
+  useEffect(() => {
+    const audio = new Audio(nudgeSound)
+    audio.preload = 'auto'
+    nudgeAudioRef.current = audio
+
+    return () => {
+      audio.pause()
+      nudgeAudioRef.current = null
+    }
+  }, [])
 
   // Schedule timed initial MSN messages
   useEffect(() => {
@@ -110,9 +143,7 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
       totalDelay += item.delay
       const timerId = window.setTimeout(() => {
         if (item.isWizz) {
-          setIsWizzing(true)
-          const wizzTimer = window.setTimeout(() => setIsWizzing(false), 500)
-          timers.push(wizzTimer)
+          triggerNudge()
         } else {
           setMessages((prev) => [...prev, { ...item, id: index }])
           if (item.name === 'Marthy') {
@@ -129,7 +160,7 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
       timers.forEach((id) => window.clearTimeout(id))
       replyTimersRef.current.forEach((id) => window.clearTimeout(id))
     }
-  }, [])
+  }, [triggerNudge])
 
   // Auto-scroll chat container when messages update
   useEffect(() => {
@@ -246,7 +277,15 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
     >
       <div className="chat-msn-drag-handle" onMouseDown={handleDragStart} />
       <div className="chat-wrapper">
-        <div className={`chat${isWizzing ? ' wizz' : ''}`}>
+        <div
+          ref={chatAnimationRef}
+          className="chat"
+          onAnimationEnd={(event) => {
+            if (event.animationName === 'wizz') {
+              event.currentTarget.classList.remove('wizz')
+            }
+          }}
+        >
           <div className="name">Gabe</div>
           <div className="status">procurando coisas novas | gabriel.dahlem@gmail.com</div>
           <div className="is-writting">{statusText}</div>
@@ -306,7 +345,7 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
                 className="msn-hotspot"
                 title={btn.title}
                 aria-label={btn.title}
-                onClick={() => {}}
+                onClick={btn.id === 'nudge' ? triggerNudge : () => {}}
               />
             ))}
           </div>
