@@ -199,3 +199,82 @@
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
+
+@media (max-width: 760px) {
+  .aero-window.solitaire-window .aero-body {
+    min-height: 0;
+    max-height: calc(100dvh - 94px);
+    overflow: auto;
+  }
+
+  .solitaire-board {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .solitaire-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .solitaire-btn {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .solitaire-stats {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 11px;
+  }
+
+  .solitaire-top-row {
+    margin-bottom: 10px;
+  }
+
+  .solitaire-stock-waste,
+  .solitaire-foundations {
+    gap: 4px;
+  }
+
+  .solitaire-tableau {
+    gap: 3px;
+  }
+
+  .solitaire-column {
+    min-height: 250px;
+    min-width: 0;
+  }
+
+  .solitaire-slot,
+  .solitaire-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 76 / 106;
+    border-radius: 4px;
+  }
+
+  .solitaire-slot {
+    font-size: clamp(12px, 4vw, 18px);
+  }
+
+  .solitaire-card.face-up {
+    padding: 3px 2px;
+  }
+
+  .solitaire-card-corner {
+    font-size: clamp(8px, 2.8vw, 11px);
+  }
+
+  .solitaire-card-center {
+    font-size: clamp(15px, 5vw, 22px);
+  }
+
+  .solitaire-tableau-card {
+    width: 100%;
+  }
+}

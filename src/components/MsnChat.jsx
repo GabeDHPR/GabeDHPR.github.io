@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import nudgeSound from '../assets/nudge.mp3'
+import msnIcon from '../assets/msn icon.png'
 import './MsnChat.css'
 
 const DISCUSSION = [
@@ -99,6 +100,9 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
   const [position, setPosition] = useState(null)
   const [messages, setMessages] = useState([])
   const [inputValue, setInputValue] = useState('')
+  const [isOpen, setIsOpen] = useState(
+    () => !window.matchMedia('(max-width: 760px)').matches
+  )
   const [statusText, setStatusText] = useState(
     'Last message received at 5:27 PM on 2/23/2006'
   )
@@ -255,6 +259,30 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
     }
   }
 
+  const handleOpenChat = () => {
+    onFocus()
+    setIsOpen(true)
+  }
+
+  const handleCloseChat = () => {
+    setIsOpen(false)
+    setPosition(null)
+  }
+
+  if (!isOpen) {
+    return (
+      <button
+        type="button"
+        className="msn-chat-launcher"
+        aria-label="Abrir conversa do MSN"
+        title="Abrir conversa do MSN"
+        onClick={handleOpenChat}
+      >
+        <img src={msnIcon} alt="" />
+      </button>
+    )
+  }
+
   const style = {
     zIndex,
     ...(position
@@ -271,7 +299,7 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
     <div
       ref={containerRef}
       id="chat-msn-flutuante"
-      className="chat-msn-flutuante"
+      className="chat-msn-flutuante is-open"
       style={style}
       onMouseDown={onFocus}
     >
@@ -286,6 +314,15 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
             }
           }}
         >
+          <button
+            type="button"
+            className="msn-chat-close"
+            aria-label="Minimizar conversa"
+            title="Minimizar conversa"
+            onClick={handleCloseChat}
+          >
+            ×
+          </button>
           <div className="name">Gabe</div>
           <div className="status">procurando coisas novas | gabriel.dahlem@gmail.com</div>
           <div className="is-writting">{statusText}</div>
@@ -317,7 +354,7 @@ export function MsnChat({ zIndex, onFocus, onOpenGames }) {
 
           <button
             type="button"
-            className="msn-hotspot"
+            className="msn-hotspot msn-send-hotspot"
             title="Enviar"
             aria-label="Enviar mensagem"
             style={{ top: 385, left: 284, width: 73, height: 25 }}
