@@ -4,8 +4,9 @@ export function DesktopIcon({ id, icon, alt, label, onOpen }) {
   const iconRef = useRef(null)
 
   return (
-    <div
+    <button
       ref={iconRef}
+      type="button"
       className="icone"
       onClick={() => onOpen(id, iconRef.current)}
     >
@@ -13,6 +14,6 @@ export function DesktopIcon({ id, icon, alt, label, onOpen }) {
         <img src={icon} alt={alt} />
       </div>
       <span className="fonte-arquivo">{label}</span>
-    </div>
+    </button>
   )
 }

@@ -530,6 +530,10 @@ body {
 }
 
 .icone {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -539,6 +543,14 @@ body {
   color: #000;
 
   padding-top: 8px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.icone:focus-visible {
+  outline: 3px solid #095fb5;
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
 
@@ -768,5 +780,179 @@ body {
   color: #666;
   font-style: italic;
   line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  #desktop {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-content: start;
+    gap: 24px 12px;
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    padding: 28px 16px 120px;
+  }
+
+  .icone {
+    width: 100%;
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  .icone .bolha {
+    width: min(130px, 30vw);
+    height: min(130px, 30vw);
+    margin-bottom: 6px;
+  }
+
+  .icone .bolha img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .icone .fonte-arquivo {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  #desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 10px;
+    padding: 24px 12px 110px;
+  }
+
+  .icone .bolha {
+    width: clamp(88px, 27vw, 112px);
+    height: clamp(88px, 27vw, 112px);
+  }
+
+  .aero-window {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: auto !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(
+      100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+    overflow: hidden;
+  }
+
+  .aero-window .aero-titlebar {
+    min-height: 42px;
+    align-items: center;
+  }
+
+  .aero-window .aero-titlebar-text {
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .aero-window .aero-titlebar-icon {
+    margin-top: 0;
+  }
+
+  .aero-window .aero-caption button:not(.close) {
+    display: none;
+  }
+
+  .aero-window .aero-caption button:last-child {
+    min-width: 44px;
+    height: 36px;
+  }
+
+  .aero-window .aero-menubar span {
+    padding: 8px 10px;
+  }
+
+  .aero-window .aero-body {
+    min-height: 0;
+    max-height: calc(100dvh - 112px);
+    padding: 10px;
+    white-space: normal;
+  }
+
+  .formacao-card {
+    flex-direction: column-reverse;
+    gap: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .formacao-logo {
+    width: 84px;
+    height: 84px;
+  }
+
+  .sobre-body,
+  .sobre-card {
+    min-height: 0;
+  }
+
+  .sobre-texto {
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .experiencia-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .experiencia-logos {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .experiencia-logo {
+    max-width: 40%;
+    height: 54px;
+  }
+
+  .contatos-lista {
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px 4px;
+  }
+
+  .contato-item {
+    min-width: 72px;
+    min-height: 44px;
+  }
+
+  .contato-icone {
+    width: 52px;
+    height: 52px;
+  }
+
+  .projeto-card {
+    padding: 12px;
+  }
+
+  .projeto-link {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .aviso-toast {
+    right: 12px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+    margin: 0 auto;
+    text-align: center;
+  }
 }
 
