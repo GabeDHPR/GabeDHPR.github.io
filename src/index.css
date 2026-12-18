@@ -510,12 +510,13 @@ html, body {
 }
 
 body {
-  background: url("/visuais/fundo frutiger.jpg") no-repeat center center fixed;
-  background-size: cover;
+  background: #74c8ed;
   min-height: 100vh;
 }
 
 #desktop {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
