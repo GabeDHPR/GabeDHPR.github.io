@@ -22,6 +22,44 @@ const DISCUSSION = [
   },
 ]
 
+const AUTO_REPLY =
+  'Isso aqui é só um chat para eu me apresentar, caso queira falar comigo basta ir nos contatos e espero sua mensagem :)'
+
+const MSN_TOP_TOOLBAR_BUTTONS = [
+  { id: 'invite', title: 'Convidar' },
+  { id: 'send-file', title: 'Enviar arquivo' },
+  { id: 'video', title: 'Chamada de vídeo' },
+  { id: 'voice', title: 'Chamada de voz' },
+  { id: 'activities', title: 'Atividades' },
+  { id: 'games', title: 'Jogos' },
+  { id: 'block', title: 'Bloquear' },
+]
+
+const MSN_MID_LEFT_BUTTONS = [
+  { id: 'emoticons', title: 'Emoticons' },
+  { id: 'wink', title: 'Winks' },
+  { id: 'nudge', title: 'Chamar atenção' },
+  { id: 'voice-clip', title: 'Clipe de voz' },
+]
+
+const MSN_MID_RIGHT_BUTTONS = [
+  { id: 'font', title: 'Fonte' },
+  { id: 'draw', title: 'Desenhar' },
+  { id: 'bg', title: 'Plano de fundo' },
+  { id: 'gift', title: 'Presente' },
+]
+
+const MSN_DECORATIVE_BUTTONS = [
+  // Botão Search abaixo do Send
+  { id: 'search', title: 'Pesquisar', style: { top: 414, left: 284, width: 73, height: 25 } },
+  // Mini-botões ao lado da barra de status
+  { id: 'handwriting', title: 'Escrita manual', style: { top: 457, left: 316, width: 20, height: 20 } },
+  { id: 'text-mode', title: 'Texto', style: { top: 457, left: 337, width: 20, height: 20 } },
+  // Controles dos avatares
+  { id: 'avatar1-cam', title: 'Opções de exibição', style: { top: 192, right: 21, width: 97, height: 18 } },
+  { id: 'avatar2-cam', title: 'Opções de exibição', style: { top: 457, right: 21, width: 97, height: 18 } },
+]
+
 function formatMsnTimestamp(date) {
   let hours = date.getHours()
   const minutes = String(date.getMinutes()).padStart(2, '0')
@@ -47,20 +85,23 @@ function formatMsnTimestamp(date) {
   return `Last message recieved at ${hours}:${minutes} ${ampm} on ${month} ${day}${suffix} ${year}`
 }
 
-export function MsnChat({ zIndex, onFocus }) {
+export function MsnChat({ zIndex, onFocus, onOpenGames }) {
   const containerRef = useRef(null)
   const chatScrollRef = useRef(null)
   const dragOffsetRef = useRef({ x: 0, y: 0 })
+  const nextIdRef = useRef(DISCUSSION.length)
+  const replyTimersRef = useRef([])
 
   const [isDragging, setIsDragging] = useState(false)
   const [position, setPosition] = useState(null)
   const [messages, setMessages] = useState([])
+  const [inputValue, setInputValue] = useState('')
   const [statusText, setStatusText] = useState(
     'Last message received at 5:27 PM on 2/23/2006'
   )
   const [isWizzing, setIsWizzing] = useState(false)
 
-  // Schedule timed MSN messages
+  // Schedule timed initial MSN messages
   useEffect(() => {
     const timers = []
     let totalDelay = 0
@@ -86,6 +127,7 @@ export function MsnChat({ zIndex, onFocus }) {
 
     return () => {
       timers.forEach((id) => window.clearTimeout(id))
+      replyTimersRef.current.forEach((id) => window.clearTimeout(id))
     }
   }, [])
 
@@ -146,6 +188,42 @@ export function MsnChat({ zIndex, onFocus }) {
     evento.preventDefault()
   }
 
+  const sendMessage = () => {
+    const trimmed = inputValue.trim()
+    if (!trimmed) return
+
+    const userMsgId = nextIdRef.current++
+    setMessages((prev) => [
+      ...prev,
+      { id: userMsgId, name: 'Você', text: trimmed, isUser: true },
+    ])
+    setInputValue('')
+    setStatusText('Gabe está digitando...')
+
+    const replyTimer = window.setTimeout(() => {
+      const replyId = nextIdRef.current++
+      setMessages((prev) => [
+        ...prev,
+        { id: replyId, name: 'Gabe', text: AUTO_REPLY, isUser: false },
+      ])
+      setStatusText(formatMsnTimestamp(new Date()))
+    }, 700)
+
+    replyTimersRef.current.push(replyTimer)
+  }
+
+  const handleSubmit = (evento) => {
+    evento.preventDefault()
+    sendMessage()
+  }
+
+  const handleKeyDown = (evento) => {
+    if (evento.key === 'Enter' && !evento.shiftKey) {
+      evento.preventDefault()
+      sendMessage()
+    }
+  }
+
   const style = {
     zIndex,
     ...(position
@@ -179,7 +257,7 @@ export function MsnChat({ zIndex, onFocus }) {
               {messages.map((msg) => (
                 <li
                   key={msg.id}
-                  className={msg.name === 'Marthy' ? 'one' : 'two'}
+                  className={msg.isUser || msg.name === 'Marthy' ? 'one' : 'two'}
                 >
                   <label>{msg.name} :</label>
                   <label>{msg.text}</label>
@@ -187,6 +265,76 @@ export function MsnChat({ zIndex, onFocus }) {
               ))}
             </ul>
           </div>
+
+          <form className="msn-input-form" onSubmit={handleSubmit}>
+            <textarea
+              className="msn-input"
+              placeholder="Digite sua mensagem..."
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+          </form>
+
+          <button
+            type="button"
+            className="msn-hotspot"
+            title="Enviar"
+            aria-label="Enviar mensagem"
+            style={{ top: 385, left: 284, width: 73, height: 25 }}
+            onClick={sendMessage}
+          />
+
+          <div className="msn-top-toolbar">
+            {MSN_TOP_TOOLBAR_BUTTONS.map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                className="msn-hotspot"
+                title={btn.title}
+                aria-label={btn.title}
+                onClick={btn.id === 'games' ? onOpenGames : () => {}}
+              />
+            ))}
+          </div>
+
+          <div className="msn-mid-toolbar-left">
+            {MSN_MID_LEFT_BUTTONS.map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                className="msn-hotspot"
+                title={btn.title}
+                aria-label={btn.title}
+                onClick={() => {}}
+              />
+            ))}
+          </div>
+
+          <div className="msn-mid-toolbar-right">
+            {MSN_MID_RIGHT_BUTTONS.map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                className="msn-hotspot"
+                title={btn.title}
+                aria-label={btn.title}
+                onClick={() => {}}
+              />
+            ))}
+          </div>
+
+          {MSN_DECORATIVE_BUTTONS.map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              className="msn-hotspot"
+              title={btn.title}
+              aria-label={btn.title}
+              style={btn.style}
+              onClick={() => {}}
+            />
+          ))}
         </div>
       </div>
     </div>

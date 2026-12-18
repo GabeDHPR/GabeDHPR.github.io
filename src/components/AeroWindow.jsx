@@ -11,6 +11,7 @@ export function AeroWindow({
   openTrigger,
   zIndex,
   defaultPosition,
+  windowClassName = '',
   bodyClassName = '',
   onClose,
   onFocus,
@@ -22,17 +23,30 @@ export function AeroWindow({
   const [isDragging, setIsDragging] = useState(false)
   const [position, setPosition] = useState(defaultPosition || null)
   const [transformOrigin, setTransformOrigin] = useState('center')
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen)
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen)
+    if (isOpen) {
+      setIsClosing(false)
+      setIsOpening(true)
+    } else {
+      const prefereMenosMovimento = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+      setIsOpening(false)
+      setIsClosing(!prefereMenosMovimento)
+    }
+  }
 
   const prevOpenRef = useRef(false)
 
-  // Handle open transition: position near clicked icon and trigger opening animation
+  // Position near clicked icon when opening
   useLayoutEffect(() => {
     const el = windowRef.current
     if (!el) return
 
     if (isOpen && !prevOpenRef.current) {
-      setIsClosing(false)
-
       if (anchorRect) {
         const larguraJanela = el.offsetWidth
         const alturaJanela = el.offsetHeight
@@ -51,10 +65,6 @@ export function AeroWindow({
       } else {
         setTransformOrigin('center')
       }
-
-      setIsOpening(false)
-      void el.offsetWidth
-      setIsOpening(true)
     }
 
     prevOpenRef.current = isOpen
@@ -112,32 +122,23 @@ export function AeroWindow({
   }
 
   const handleCloseClick = () => {
-    const prefereMenosMovimento = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-
-    if (prefereMenosMovimento) {
-      onClose(id)
-      return
-    }
-
-    setIsOpening(false)
-    setIsClosing(true)
+    onClose(id)
   }
 
-  const handleAnimationEnd = () => {
+  const handleAnimationEnd = (evento) => {
+    if (evento.target !== windowRef.current) return
     if (isOpening) {
       setIsOpening(false)
     }
     if (isClosing) {
       setIsClosing(false)
-      onClose(id)
     }
   }
 
   const isVisible = isOpen || isClosing
   const windowClasses = [
     'aero-window',
+    windowClassName,
     isOpening ? 'abrindo' : '',
     isClosing ? 'fechando' : '',
   ]

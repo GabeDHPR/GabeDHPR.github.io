@@ -310,7 +310,7 @@
 
 
 .aero-window.fechando {
-  animation: janela-fechar 0.18s cubic-bezier(0.4, 0, 1, 1);
+  animation: janela-fechar 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
   pointer-events: none;
 }
 
@@ -642,7 +642,7 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  height: 65px;
+  height: 40px;
   cursor: grab;
   z-index: 10;
   background: transparent;
