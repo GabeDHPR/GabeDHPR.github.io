@@ -178,17 +178,15 @@
 .chat-msn-flutuante .msn-input-form {
   position: absolute;
   left: 20px;
-  right: 162px;
+  right: 218px;
   bottom: 58px;
-  height: 70px;
+  height: 68px;
   display: flex;
-  align-items: flex-end;
-  gap: 6px;
   z-index: 2;
 }
 
 .chat-msn-flutuante .msn-input {
-  flex: 1;
+  width: 100%;
   height: 100%;
   border: none;
   outline: none;
@@ -205,25 +203,85 @@
   color: rgba(0, 0, 0, 0.38);
 }
 
-.chat-msn-flutuante .msn-send-btn {
-  padding: 4px 10px;
-  font-size: 11px;
-  font-family: "Segoe UI", Tahoma, sans-serif;
-  color: #1b1b1b;
-  background: linear-gradient(#ffffff 0%, #eef2f9 48%, #d4deef 52%, #e6edf8 100%);
-  border: 1px solid #8ea3c1;
+.chat-msn-flutuante .msn-hotspot {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 3px;
   cursor: pointer;
-  flex-shrink: 0;
-  margin-bottom: 2px;
+  z-index: 3;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease,
+    transform 0.08s ease;
 }
 
-.chat-msn-flutuante .msn-send-btn:hover {
-  background: linear-gradient(#eaf4fd, #cfe8fb);
-  border-color: #5b9dd9;
+.chat-msn-flutuante .msn-hotspot:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(190, 224, 252, 0.35) 50%,
+    rgba(155, 204, 248, 0.45) 100%
+  );
+  border-color: rgba(110, 168, 220, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
-.chat-msn-flutuante .msn-send-btn:active {
-  background: linear-gradient(#cfe8fb, #b5dcfb);
+.chat-msn-flutuante .msn-hotspot:active {
+  background: rgba(130, 185, 235, 0.45);
+  border-color: rgba(80, 140, 200, 0.9);
+  transform: translateY(0.5px);
+}
+
+.chat-msn-flutuante .msn-top-toolbar {
+  position: absolute;
+  top: 41px;
+  left: 14px;
+  width: 286px;
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+
+.chat-msn-flutuante .msn-top-toolbar .msn-hotspot {
+  position: static;
+  width: 34px;
+  height: 29px;
+  flex: none;
+}
+
+.chat-msn-flutuante .msn-mid-toolbar-left,
+.chat-msn-flutuante .msn-mid-toolbar-right {
+  position: absolute;
+  top: 353px;
+  height: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+}
+
+.chat-msn-flutuante .msn-mid-toolbar-left {
+  left: 19px;
+  width: 134px;
+}
+
+.chat-msn-flutuante .msn-mid-toolbar-right {
+  left: 168px;
+  width: 130px;
+}
+
+.chat-msn-flutuante .msn-mid-toolbar-left .msn-hotspot,
+.chat-msn-flutuante .msn-mid-toolbar-right .msn-hotspot {
+  position: static;
+  flex: 1;
+  height: 22px;
 }
 

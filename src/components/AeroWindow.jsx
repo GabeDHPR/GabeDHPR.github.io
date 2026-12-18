@@ -22,17 +22,30 @@ export function AeroWindow({
   const [isDragging, setIsDragging] = useState(false)
   const [position, setPosition] = useState(defaultPosition || null)
   const [transformOrigin, setTransformOrigin] = useState('center')
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen)
+
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen)
+    if (isOpen) {
+      setIsClosing(false)
+      setIsOpening(true)
+    } else {
+      const prefereMenosMovimento = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+      setIsOpening(false)
+      setIsClosing(!prefereMenosMovimento)
+    }
+  }
 
   const prevOpenRef = useRef(false)
 
-  // Handle open transition: position near clicked icon and trigger opening animation
+  // Position near clicked icon when opening
   useLayoutEffect(() => {
     const el = windowRef.current
     if (!el) return
 
     if (isOpen && !prevOpenRef.current) {
-      setIsClosing(false)
-
       if (anchorRect) {
         const larguraJanela = el.offsetWidth
         const alturaJanela = el.offsetHeight
@@ -50,20 +63,6 @@ export function AeroWindow({
         setTransformOrigin('top left')
       } else {
         setTransformOrigin('center')
-      }
-
-      setIsOpening(false)
-      void el.offsetWidth
-      setIsOpening(true)
-    } else if (!isOpen && prevOpenRef.current) {
-      const prefereMenosMovimento = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches
-
-      if (!prefereMenosMovimento) {
-        setIsOpening(false)
-        void el.offsetWidth
-        setIsClosing(true)
       }
     }
 
@@ -125,7 +124,8 @@ export function AeroWindow({
     onClose(id)
   }
 
-  const handleAnimationEnd = () => {
+  const handleAnimationEnd = (evento) => {
+    if (evento.target !== windowRef.current) return
     if (isOpening) {
       setIsOpening(false)
     }
