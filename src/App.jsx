@@ -38,18 +38,20 @@ export default function App() {
 
   const handleOpenWindow = useCallback(
     (id, iconElement) => {
-      setOpenWindows((prev) => {
-        const alreadyOpen = Boolean(prev[id])
-        if (!alreadyOpen && iconElement) {
-          const rect = iconElement.getBoundingClientRect()
-          setAnchorRects((rects) => ({ ...rects, [id]: rect }))
-        }
-        return { ...prev, [id]: true }
-      })
+      if (openWindows[id]) {
+        setOpenWindows((prev) => ({ ...prev, [id]: false }))
+        return
+      }
+
+      if (iconElement) {
+        const rect = iconElement.getBoundingClientRect()
+        setAnchorRects((rects) => ({ ...rects, [id]: rect }))
+      }
+      setOpenWindows((prev) => ({ ...prev, [id]: true }))
       setOpenTriggers((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }))
       bringToFront(id)
     },
-    [bringToFront]
+    [openWindows, bringToFront]
   )
 
   const handleCloseWindow = useCallback((id) => {

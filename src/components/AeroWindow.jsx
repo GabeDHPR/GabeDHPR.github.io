@@ -55,6 +55,16 @@ export function AeroWindow({
       setIsOpening(false)
       void el.offsetWidth
       setIsOpening(true)
+    } else if (!isOpen && prevOpenRef.current) {
+      const prefereMenosMovimento = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches
+
+      if (!prefereMenosMovimento) {
+        setIsOpening(false)
+        void el.offsetWidth
+        setIsClosing(true)
+      }
     }
 
     prevOpenRef.current = isOpen
@@ -112,17 +122,7 @@ export function AeroWindow({
   }
 
   const handleCloseClick = () => {
-    const prefereMenosMovimento = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-
-    if (prefereMenosMovimento) {
-      onClose(id)
-      return
-    }
-
-    setIsOpening(false)
-    setIsClosing(true)
+    onClose(id)
   }
 
   const handleAnimationEnd = () => {
@@ -131,7 +131,6 @@ export function AeroWindow({
     }
     if (isClosing) {
       setIsClosing(false)
-      onClose(id)
     }
   }
 
