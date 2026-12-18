@@ -17,6 +17,24 @@ const PROJETOS = [
     descricao:
       'Portfólio desenvolvido com o estilo Frutiger Aero durante minha residência no instituto ELDORADO.',
   },
+  {
+    nome: 'afetoempratica',
+    url: 'https://github.com/CauaGraeff/afetoempratica',
+    descricao:
+      'Projeto integrador final da residência FullStack 5.0, um projeto para educar e ajudar em como agir em situações LGBT+.',
+  },
+  {
+    nome: 'mvp_entrelace',
+    url: 'https://github.com/PedroRafhael/mvp_entrelace',
+    descricao:
+      'MVP de uma rede social "Entrelace" focada na comunicação local entre moradores do mesmo bairro.',
+  },
+  {
+    nome: 'Site-turma',
+    url: 'https://github.com/CauaGraeff/Site-turma',
+    descricao:
+      'Micro challenge feita em turma para criar um site com envios simultâneos.',
+  },
 ]
 
 export function ProjetosContent() {
