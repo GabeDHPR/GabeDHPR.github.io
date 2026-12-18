@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
+import { BackgroundScene } from './components/BackgroundScene'
 import { DesktopIcon } from './components/DesktopIcon'
 import { AeroWindow } from './components/AeroWindow'
 import { MsnChat } from './components/MsnChat'
@@ -88,6 +89,7 @@ export default function App() {
 
   return (
     <>
+      <BackgroundScene />
       <div id="desktop">
         {DESKTOP_ICONS.map((item) => (
           <DesktopIcon
