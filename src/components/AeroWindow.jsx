@@ -11,6 +11,7 @@ export function AeroWindow({
   openTrigger,
   zIndex,
   defaultPosition,
+  windowClassName = '',
   bodyClassName = '',
   onClose,
   onFocus,
@@ -137,6 +138,7 @@ export function AeroWindow({
   const isVisible = isOpen || isClosing
   const windowClasses = [
     'aero-window',
+    windowClassName,
     isOpening ? 'abrindo' : '',
     isClosing ? 'fechando' : '',
   ]

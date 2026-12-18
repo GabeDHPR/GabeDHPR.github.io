@@ -85,7 +85,7 @@ function formatMsnTimestamp(date) {
   return `Last message recieved at ${hours}:${minutes} ${ampm} on ${month} ${day}${suffix} ${year}`
 }
 
-export function MsnChat({ zIndex, onFocus }) {
+export function MsnChat({ zIndex, onFocus, onOpenGames }) {
   const containerRef = useRef(null)
   const chatScrollRef = useRef(null)
   const dragOffsetRef = useRef({ x: 0, y: 0 })
@@ -293,7 +293,7 @@ export function MsnChat({ zIndex, onFocus }) {
                 className="msn-hotspot"
                 title={btn.title}
                 aria-label={btn.title}
-                onClick={() => {}}
+                onClick={btn.id === 'games' ? onOpenGames : () => {}}
               />
             ))}
           </div>

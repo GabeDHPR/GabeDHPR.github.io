@@ -1,0 +1,201 @@
+.aero-window.solitaire-window {
+  width: 680px;
+  max-width: calc(100vw - 32px);
+}
+
+.aero-window.solitaire-window .aero-body {
+  padding: 0;
+  min-height: 460px;
+  white-space: normal;
+  background: #0d5c2e;
+}
+
+.solitaire-board {
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+  padding: 12px 14px 14px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 25%, #228b4e 0%, #0f6333 65%, #0a4623 100%);
+  color: #fff;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.solitaire-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.solitaire-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.solitaire-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  color: #1b1b1b;
+  background: linear-gradient(#ffffff 0%, #eef2f9 48%, #d4deef 52%, #e6edf8 100%);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.solitaire-btn:hover:not(:disabled) {
+  background: linear-gradient(#eaf4fd, #cfe8fb);
+  border-color: #3c8ed6;
+}
+
+.solitaire-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.solitaire-stats {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.solitaire-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.solitaire-stock-waste {
+  display: flex;
+  gap: 12px;
+}
+
+.solitaire-foundations {
+  display: flex;
+  gap: 10px;
+}
+
+.solitaire-tableau {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+
+.solitaire-column {
+  position: relative;
+  min-height: 250px;
+}
+
+.solitaire-slot {
+  width: 76px;
+  height: 106px;
+  border-radius: 6px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.32);
+  background: rgba(0, 0, 0, 0.14);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  position: relative;
+}
+
+.solitaire-slot.suit-red {
+  color: rgba(255, 160, 160, 0.45);
+}
+
+.solitaire-card {
+  width: 76px;
+  height: 106px;
+  border-radius: 6px;
+  box-sizing: border-box;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.38);
+  transition: box-shadow 0.12s ease, transform 0.1s ease;
+}
+
+.solitaire-card.face-up {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+  border: 1px solid #9aa4b2;
+  color: #1b1b1b;
+  padding: 4px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.solitaire-card.face-up.red {
+  color: #c62828;
+}
+
+.solitaire-card.face-down {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.12) 0 3px,
+      transparent 3px 6px
+    ),
+    linear-gradient(135deg, #2b6cb0 0%, #1a365d 100%);
+  border: 2px solid #f0f4f8;
+  cursor: default;
+}
+
+.solitaire-stock .solitaire-card.face-down {
+  cursor: pointer;
+}
+
+.solitaire-card.selected {
+  box-shadow: 0 0 0 2px #4fd1ff, 0 0 12px rgba(79, 209, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+.solitaire-card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.solitaire-card-corner.bottom {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+.solitaire-card-center {
+  font-size: 28px;
+  line-height: 1;
+  text-align: center;
+}
+
+.solitaire-tableau-card {
+  position: absolute;
+  left: 0;
+}
+
+.solitaire-win-banner {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0d5c2e;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}

@@ -8,6 +8,7 @@ import { FormacoesContent } from './components/windows/FormacoesContent'
 import { ProjetosContent } from './components/windows/ProjetosContent'
 import { ContatosContent } from './components/windows/ContatosContent'
 import { ExperienciasContent } from './components/windows/ExperienciasContent'
+import { SolitaireGame } from './components/windows/SolitaireGame'
 
 const DESKTOP_ICONS = [
   { id: 'janela-sobre', icon: 'visuais/168.png', alt: 'Sobre', label: 'Sobre mim' },
@@ -174,9 +175,26 @@ export default function App() {
         <ExperienciasContent />
       </AeroWindow>
 
+      <AeroWindow
+        id="janela-solitaire"
+        title="Paciência — Solitaire"
+        icon="visuais/218.png"
+        isOpen={Boolean(openWindows['janela-solitaire'])}
+        anchorRect={anchorRects['janela-solitaire']}
+        openTrigger={openTriggers['janela-solitaire']}
+        zIndex={zIndices['janela-solitaire'] || 500}
+        defaultPosition={{ top: 40, left: 24 }}
+        windowClassName="solitaire-window"
+        onClose={handleCloseWindow}
+        onFocus={bringToFront}
+      >
+        <SolitaireGame />
+      </AeroWindow>
+
       <MsnChat
         zIndex={zIndices['chat-msn-flutuante'] || 500}
         onFocus={() => bringToFront('chat-msn-flutuante')}
+        onOpenGames={() => handleOpenWindow('janela-solitaire')}
       />
 
       <Toast message={toast.message} visible={toast.visible} />
