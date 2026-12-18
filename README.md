@@ -1,6 +1,5 @@
 <div align="center">
-
-<samp>✦ UM PORTFÓLIO COM UM PÉ NO FUTURO E OUTRO NA NOSTALGIA ✦</samp>
+
 
 # Gabe's Frutiger Aero Portfolio
 
