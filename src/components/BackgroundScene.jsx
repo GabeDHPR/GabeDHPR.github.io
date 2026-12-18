@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Godrays, Shader } from 'shaders/react'
 import sky from '../assets/céu fundo.jpeg'
 import clouds from '../assets/nuvens.png'
 import buildings from '../assets/prédios.png'
@@ -15,6 +16,19 @@ const LAYERS = [
 export function BackgroundScene() {
   const sceneRef = useRef(null)
   const treeRef = useRef(null)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotionPreference = () => setPrefersReducedMotion(motionPreference.matches)
+
+    updateMotionPreference()
+    motionPreference.addEventListener('change', updateMotionPreference)
+
+    return () => {
+      motionPreference.removeEventListener('change', updateMotionPreference)
+    }
+  }, [])
 
   useEffect(() => {
     const scene = sceneRef.current
@@ -158,6 +172,16 @@ export function BackgroundScene() {
         className="background-scene__layer background-scene__layer--tree"
         data-parallax-depth="1"
       />
+      <Shader className="background-scene__godrays" disableTelemetry>
+        <Godrays
+          center="top left"
+          density={0.3}
+          intensity={0.12}
+          spotty={0.7}
+          speed={prefersReducedMotion ? 0 : 0.12}
+          rayColor="#fff2d6"
+        />
+      </Shader>
     </div>
   )
 }
